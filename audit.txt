@@ -1,0 +1,5 @@
+'TimeScale.Inequalities.Green650.Window.theorem657' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneDirichletExample.forcing_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneDirichletExample.forcing_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneDirichletExample.forcing_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneDirichletExample.cauchy_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

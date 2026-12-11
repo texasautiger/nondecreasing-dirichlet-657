@@ -1,0 +1,137 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=5.65in,textheight=8.55in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\Delta t}
+\title[Monotone Dirichlet problems on time scales]{Uniqueness under ordinary nondecrease for a Dirichlet problem on time scales}
+\author{John M. Davis}
+\date{December 11, 2026}
+\hypersetup{pdftitle={Uniqueness under ordinary nondecrease for a Dirichlet problem on time scales},pdfauthor={John M. Davis}}
+\begin{document}
+\begin{abstract}
+For the scalar Dirichlet problem in Bohner and Peterson's Theorem~6.57,
+a continuous forcing nondecreasing in the shifted state gives both
+existence and uniqueness on the boundary interval. The book assumes
+strict increase for uniqueness. The delta energy identity retains a square
+of the velocity difference even where the forcing is flat.
+An example on the real line separates boundary uniqueness from Cauchy
+uniqueness. We identify the existing Lean uniqueness theorem and the
+barrier construction that completes the existence proof.
+\end{abstract}
+\maketitle
+
+\section{The hypotheses on the forcing}
+Let $\T$ be a time scale, $\sigma$ its forward jump, and
+$\mu(t)=\sigma(t)-t$. Fix $a,b\in\T$ with $a\le b$, put $c=\sigma(b)$
+and $d=\sigma(c)$, and assume $a<d$. Write $I=[a,b]\cap\T$,
+$J=[a,d]\cap\T$, and $x^\sigma(t)=x(\sigma(t))$. An ambient solution
+admits functions $v,w$ with $x^\Delta=v$, $v^\Delta=w$ on $\T^\kappa$
+and $w$ rd-continuous on $\T$. Its boundary values and equation are
+specified below.
+\begin{theorem}[Monotone Dirichlet problem]
+Suppose $f:I\times\R\to\R$ is continuous and $u\mapsto f(t,u)$ is nondecreasing for every $t\in I$. For every $A,B\in\R$ there is an ambient solution of
+\begin{equation}\label{eq:bvp}
+ x^{\Delta\Delta}(t)=f(t,x^\sigma(t))\quad(t\in I),\qquad x(a)=A,\quad x(d)=B .
+\end{equation}
+Any two such solutions agree at every point of $J$.
+\end{theorem}
+
+Bohner and Peterson~\cite[Theorem~6.57, p.~283]{BP} and
+Ak{\i}n~\cite[Theorem~7]{Akin} give existence under these hypotheses.
+Their uniqueness proof uses strict increase at a positive maximum of the
+difference of two solutions. Henderson, Peterson and Tisdell
+\cite[Theorem~6.1]{HPT} likewise assume a strictly positive
+inner product of the differences of state and forcing for their vector
+uniqueness result. For the scalar problem, integrating the difference
+equation gives uniqueness with ordinary nondecrease.
+
+A second comparison concerns shooting. In \cite[Theorem~6.61]{BP} and
+\cite[Theorem~10]{Akin} the one-sided slope condition allows the choice
+$k=0$ for a nondecreasing forcing, and the comparison equation
+$z^{\Delta\Delta}=0$ is disconjugate. These results also require existence
+and uniqueness for the initial value problems on the interval;
+Theorem~6.61 explicitly assumes continuous dependence on initial data.
+The example below shows why dropping the initial value hypotheses is
+substantive even on $\T=\R$.
+
+\section{Existence from a pair of barriers}\begin{proof}[Proof of existence]
+Set $M=\max_{t\in I}|f(t,0)|$ and $K=\max\{|A|,|B|\}$. Continuity and compactness of $I$ give a finite $M$. Solve the linear Dirichlet problem
+\[
+ \ell^{\Delta\Delta}=M,\qquad \ell(a)=\ell(d)=-K .
+\]
+Two delta integrations give an ambient solution, with the initial slope determined by $\ell(d)=-K$ since $d>a$. The shifted maximum principle says that $z(a),z(d)\le0$ and $z^\sigma(t)>0\Rightarrow z^{\Delta\Delta}(t)\ge0$ on $I$ imply $z\le0$ on $J$. Applied to $\ell$, it gives $\ell\le0$ because $M\ge0$.
+
+Take $\alpha=\ell$ and $\beta=-\ell$. Their endpoint values $-K$ and $K$ bracket both boundary data. Since $\sigma(t)\in J$ for $t\in I$, we have $\alpha^\sigma(t)\le0\le\beta^\sigma(t)$. Monotonicity gives
+\[
+\begin{aligned}
+ f(t,\alpha^\sigma(t))&\le f(t,0)\le M=\alpha^{\Delta\Delta}(t),\\
+ f(t,\beta^\sigma(t))&\ge f(t,0)\ge -M=\beta^{\Delta\Delta}(t).
+\end{aligned}
+\]
+Theorem~6.54 now gives a solution between $\ell$ and $-\ell$ on $J$. The construction uses only the size of $f$ at state zero.
+\end{proof}
+
+\section{Uniqueness under ordinary nondecrease}
+\begin{proof}[Proof of uniqueness]
+Let $z=x-y$ be the difference of two solutions with the same boundary data, so $z(a)=z(d)=0$. At each $t\in I$, monotonicity gives
+\[
+ z^\sigma(t)z^{\Delta\Delta}(t)
+ =(x^\sigma(t)-y^\sigma(t))
+   \bigl(f(t,x^\sigma(t))-f(t,y^\sigma(t))\bigr)\ge0.
+\]
+The delta product rule therefore gives $(zz^\Delta)^\Delta
+=(z^\Delta)^2+z^\sigma z^{\Delta\Delta}\ge(z^\Delta)^2$ on the integration window $[a,c)\cap\T$. Integration yields
+\[
+ 0\le\int_a^c (z^\Delta(t))^2\dd\le z(c)z^\Delta(c).
+\]
+If $c=d$, the boundary term is zero. If $c<d$, the jump identity gives $0=z(d)=z(c)+\mu(c)z^\Delta(c)$, so the boundary term equals $-\mu(c)(z^\Delta(c))^2\le0$. In either case the integral vanishes.
+
+For each $s\in(a,c]\cap\T$, the delta fundamental theorem and Cauchy--Schwarz now give
+\[
+ |z(s)-z(a)|^2\le (s-a)\int_a^s (z^\Delta(t))^2\dd=0 .
+\]
+Thus $z=0$ up to $c$. If $c<d$, the only remaining point is $d=\sigma(c)$, where the boundary condition already gives $z(d)=0$. This proves equality throughout $J$. Even where $f(t,\cdot)$ is constant, the square $(z^\Delta)^2$ in the product rule still controls the difference.
+\end{proof}
+
+\section{Boundary uniqueness with nonunique initial data}
+Take $\T=\R$, $a=0$, $b=1$, and
+\[
+              f(t,u)=12\sqrt{\max\{u,0\}}.
+\]
+This forcing is continuous and nondecreasing, and it vanishes on the
+whole negative half-line. Both $x(t)=0$ and $y(t)=t^4$ solve the equation
+on $\R$ and have value and derivative zero at $t=0$. Indeed,
+$y''(t)=12t^2=12\sqrt{t^4}$. Their values at $1$ differ. With boundary
+values $A=B=0$, the zero solution exists and the energy argument forces
+every solution to vanish on $[0,1]$. This example lies outside the strict
+increase hypothesis of Theorem~6.57 and the Cauchy uniqueness hypothesis
+of Theorem~6.61.
+
+\section{What Lean verified}
+In \texttt{Monotone657.lean}, the declaration \texttt{Window.theorem657} assumes the window conditions above, joint continuity on $I\times\R$, and \texttt{Monotone (f t)} at each $t\in I$.
+
+The proof takes $M$ as the supremum norm of $t\mapsto f(t,0)$ on $I$. It uses \texttt{frozen} for the constant-forcing solution and \texttt{shifted\_maximum} for its sign, verifies the AFTS lower- and upper-solution predicates, and invokes \texttt{theorem654}. It then applies the existing AFTS theorem \texttt{bvp\_unique}, whose energy argument is given above \cite{AFTS}.
+
+The conclusion supplies functions $y,v,w:\R\to\R$ satisfying \texttt{IsBVPSolution}. Thus $y^\Delta=v$ and $v^\Delta=w$ on the ambient $\T^\kappa$, $w$ is rd-continuous on $\T$, and the equation and boundary conditions hold as in \eqref{eq:bvp}. Uniqueness asserts equality of solution values on $J$ for every competing solution with the same data. Lean~4.36.0 checked the declaration against AFTS revision \texttt{28a1f474}. Its axiom audit lists \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+The separate file \texttt{Monotone657Example.lean} uses ordinary real
+derivatives. It checks continuity, nondecrease and flatness of the
+forcing in Section~4. The final declaration constructs
+two global solutions sharing value and derivative at zero and having
+different values at one. The conclusion about the zero Dirichlet data
+in that example follows in the text from the general energy identity.
+\subsection*{Acknowledgment} OpenAI Codex assisted in developing and checking the Lean proof and in drafting this note.
+\begin{thebibliography}{4}
+\bibitem{Akin} E. Ak{\i}n,
+\href{https://bpb-us-e2.wpmucdn.com/sites.mst.edu/dist/a/260/files/2023/07/l1pap1.pdf}{\emph{Boundary value problems for a differential equation on a measure chain}},
+Panamer. Math. J. \textbf{10} (2000), no.~3, 17--30.
+\bibitem{HPT} J. Henderson, A. Peterson and C.~C. Tisdell,
+\href{https://doi.org/10.1155/S1687183904308071}{\emph{On the existence and uniqueness of solutions to boundary value problems on time scales}},
+Adv. Difference Equ. (2004), 93--109.
+\bibitem{BP} M. Bohner and A. Peterson, \emph{Dynamic Equations on Time Scales: An Introduction with Applications}, Birkh\"auser, Boston, 2001.
+\bibitem{AFTS} Archive of Formalized Time Scales, \href{https://github.com/timescales-lean/TimeScales/blob/28a1f47482f58a00d91088b7914eacc8bb51e6c1/TimeScales/Inequalities/UpperLower.lean}{\emph{Upper and lower solutions}}, revision \texttt{28a1f474}.
+\end{thebibliography}
+\end{document}

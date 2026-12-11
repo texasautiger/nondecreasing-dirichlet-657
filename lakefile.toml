@@ -1,0 +1,19 @@
+name = "nondecreasing-dirichlet-657"
+version = "0.1.0"
+defaultTargets = ["Monotone657", "Monotone657Example"]
+
+[[require]]
+name = "TimeScales"
+git = "https://github.com/timescales-lean/TimeScales.git"
+rev = "28a1f47482f58a00d91088b7914eacc8bb51e6c1"
+
+[[require]]
+name = "upper-lower-654"
+git = "https://github.com/texasautiger/upper-lower-solutions-654.git"
+rev = "7bd138489dd90333b7bbd32f72a0a0209a8aef5b"
+
+[[lean_lib]]
+name = "Monotone657"
+
+[[lean_lib]]
+name = "Monotone657Example"
